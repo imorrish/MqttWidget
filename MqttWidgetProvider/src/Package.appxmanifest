@@ -1,0 +1,41 @@
+<Package
+  xmlns="http://schemas.microsoft.com/appx/manifest/foundation/windows10"
+  xmlns:uap="http://schemas.microsoft.com/appx/manifest/uap/windows10"
+  xmlns:uap3="http://schemas.microsoft.com/appx/manifest/uap/windows10/3"
+  xmlns:com="http://schemas.microsoft.com/appx/manifest/com/windows10"
+  IgnorableNamespaces="uap uap3 com">
+
+  <Identity Name="MqttWidgetProvider" Publisher="CN=MqttWidgetProvider" Version="1.0.0.0" />
+
+  <Applications>
+    <Application Id="App" Executable="$targetnametoken$.exe" EntryPoint="Windows.FullTrustApplication">
+      <uap:VisualElements DisplayName="MQTT Widgets" Description="MQTT-backed Windows widgets" BackgroundColor="transparent" Square150x150Logo="Assets\StoreLogo.png" Square44x44Logo="Assets\SmallLogo.png" />
+      <Extensions>
+        <com:Extension Category="windows.comServer">
+          <com:ComServer>
+            <com:ExeServer Executable="$targetnametoken$.exe" DisplayName="MQTT Widget Provider">
+              <com:Class Id="{0F6B52D3-2103-4277-987D-463B1AA2E5D9}" DisplayName="MQTT Widget Provider" />
+            </com:ExeServer>
+          </com:ComServer>
+        </com:Extension>
+
+        <uap3:Extension Category="windows.appExtension">
+          <uap3:AppExtension Name="com.microsoft.windows.widgets" Id="MqttWidgetProvider" DisplayName="MQTT Widgets" PublicFolder="Public">
+            <uap3:Properties>
+              <WidgetProvider>
+                <Activation>
+                  <CreateInstance ClassId="{0F6B52D3-2103-4277-987D-463B1AA2E5D9}" />
+                </Activation>
+                <Definitions>
+                  <Definition Id="boiler-enable" DisplayName="Boiler Enable" Description="MQTT boolean status" />
+                  <Definition Id="flow-rate" DisplayName="Flow Rate" Description="MQTT gauge value" />
+                  <Definition Id="tank-temp" DisplayName="Tank Temp" Description="MQTT numeric value" />
+                </Definitions>
+              </WidgetProvider>
+            </uap3:Properties>
+          </uap3:AppExtension>
+        </uap3:Extension>
+      </Extensions>
+    </Application>
+  </Applications>
+</Package>

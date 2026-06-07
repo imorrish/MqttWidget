@@ -1,1 +1,0 @@
-E:\Git\MqttWidget\MqttWidgetProvider\src\MqttWidgetProvider.csproj;x64

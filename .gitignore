@@ -1,0 +1,33 @@
+# Build output
+bin/
+obj/
+out/
+artifacts/
+AppPackages/
+
+# Rider / VS / VS Code
+.vs/
+.idea/
+.vscode/
+
+# User-specific files
+*.user
+*.rsuser
+*.suo
+*.userosscache
+*.sln.docstates
+
+# Logs
+*.log
+
+# NuGet
+*.nupkg
+*.snupkg
+packages/
+
+# Test results
+TestResults/
+
+# OS files
+.DS_Store
+Thumbs.db

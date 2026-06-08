@@ -81,7 +81,7 @@ Note:
 
 ## Deploy
 
-Use the deployment script from repository root to build an MSIX package and install/update it.
+Use `scripts/deploy-widget.ps1` from repository root to build an MSIX package and install/update it.
 
 1. Enable Developer Mode in Windows.
 2. Open PowerShell as Administrator.
@@ -103,6 +103,27 @@ Use the deployment script from repository root to build an MSIX package and inst
 
 ```powershell
 .\scripts\deploy-widget.ps1 -SkipInstall
+```
+
+### Deploy script options
+
+- `-ProjectPath` Path to the `.csproj` to package.
+- `-Configuration` Build configuration (`Debug` or `Release`).
+- `-Platform` Platform target (`x64`).
+- `-PackageDir` Output directory for generated package files.
+- `-SkipInstall` Build/package only, skip `Add-AppxPackage`.
+
+### Common examples
+
+```powershell
+# Package a specific project path
+.\scripts\deploy-widget.ps1 -ProjectPath .\MqttWidgetProvider\src\MqttWidgetProvider.csproj
+
+# Release build and install/update
+.\scripts\deploy-widget.ps1 -Configuration Release
+
+# Build package only into a custom folder
+.\scripts\deploy-widget.ps1 -PackageDir .\artifacts\MyPackages -SkipInstall
 ```
 
 ### Custom package output folder

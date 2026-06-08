@@ -28,4 +28,14 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
+
+  <Target Name="RemoveDuplicateObjOutputsFromMsixPayload"
+          BeforeTargets="_ComputeAppxPackagePayload"
+          Condition="'$(GenerateAppxPackageOnBuild)' == 'true' and '$(EnableMsixTooling)' == 'true'">
+    <ItemGroup>
+      <PackagingOutputs Remove="@(PackagingOutputs)"
+                        Condition="$([System.String]::Copy('%(PackagingOutputs.Identity)').Contains('\obj\')) and
+                                   ('%(PackagingOutputs.Extension)' == '.dll' or '%(PackagingOutputs.Extension)' == '.pdb')" />
+    </ItemGroup>
+  </Target>
 </Project>

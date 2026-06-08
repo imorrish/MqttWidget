@@ -40,12 +40,12 @@ try {
     $msbuildArgs = @(
         "msbuild",
         $resolvedProjectPath,
-        "/t:Restore,Build",
+        "/t:Clean,Restore,Build",
         "/p:Configuration=$Configuration",
         "/p:Platform=$Platform",
         "/p:RuntimeIdentifier=win-$Platform",
-        "/p:EnableMsixTooling=true",
         "/p:GenerateAppxPackageOnBuild=true",
+        "/p:EnableMsixTooling=true",
         "/p:UapAppxPackageBuildMode=SideloadOnly",
         "/p:AppxBundle=Never",
         "/p:AppxPackageDir=$resolvedPackageDir\\"
